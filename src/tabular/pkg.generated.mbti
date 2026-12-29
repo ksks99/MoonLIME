@@ -1,0 +1,76 @@
+// Generated file, DON'T EDIT IT
+package "ksks99/moonlime/tabular"
+
+import {
+  "ksks99/moonlime",
+  "ksks99/moonlime/base",
+  "ksks99/moonlime/discretize",
+}
+
+// Values
+pub fn explain(Array[Double], Array[Array[Double]], (Array[Array[Double]]) -> Array[Double] raise @moonlime.LimeError, config? : @moonlime.Config) -> @moonlime.Explanation raise @moonlime.LimeError
+
+// Errors
+
+// Types and methods
+pub(all) enum DistanceMetric {
+  Euclidean
+  Manhattan
+  Cosine
+}
+
+pub struct LimeTabularExplainer {
+  mode : @moonlime.Mode
+  width : Int32
+  feature_names : Array[String]
+  model_categorical_features : Array[Int32]
+  categorical_names : Map[Int32, Array[String]]
+  discretizer : @discretize.Discretizer?
+  feature_values : Array[Array[Double]]
+  feature_frequencies : Array[Array[Double]]
+  means : Array[Double]
+  stds : Array[Double]
+  kernel : @base.Kernel
+  feature_selection : @moonlime.FeatureSelection
+  class_names : Array[String]
+  sample_around_instance : Bool
+  seed : UInt64
+  sparse_training : Bool
+  upstream_sparse_scale : Bool
+}
+pub fn LimeTabularExplainer::explain_instance(Self, Array[Double], (Array[Array[Double]]) -> Array[Array[Double]] raise @moonlime.LimeError, labels? : Array[Int32], top_labels? : Int32, num_features? : Int32, num_samples? : Int32, distance_metric? : DistanceMetric, sampling_method? : SamplingMethod, model_regressor? : @base.ModelRegressor?) -> @moonlime.MultiExplanation raise @moonlime.LimeError
+pub fn LimeTabularExplainer::explain_instance_sparse(Self, SparseRow, (Array[Array[Double]]) -> Array[Array[Double]] raise @moonlime.LimeError, labels? : Array[Int32], top_labels? : Int32, num_features? : Int32, num_samples? : Int32, distance_metric? : DistanceMetric, sampling_method? : SamplingMethod, model_regressor? : @base.ModelRegressor?) -> @moonlime.MultiExplanation raise @moonlime.LimeError
+pub fn LimeTabularExplainer::explain_regression(Self, Array[Double], (Array[Array[Double]]) -> Array[Double] raise @moonlime.LimeError, num_features? : Int32, num_samples? : Int32, distance_metric? : DistanceMetric, sampling_method? : SamplingMethod, model_regressor? : @base.ModelRegressor?) -> @moonlime.MultiExplanation raise @moonlime.LimeError
+pub fn LimeTabularExplainer::explain_regression_sparse(Self, SparseRow, (Array[Array[Double]]) -> Array[Double] raise @moonlime.LimeError, num_features? : Int32, num_samples? : Int32, distance_metric? : DistanceMetric, sampling_method? : SamplingMethod, model_regressor? : @base.ModelRegressor?) -> @moonlime.MultiExplanation raise @moonlime.LimeError
+pub fn LimeTabularExplainer::explain_sparse_batch(Self, SparseRow, (SparseData) -> Array[Array[Double]] raise @moonlime.LimeError, labels? : Array[Int32], top_labels? : Int32, num_features? : Int32, num_samples? : Int32, distance_metric? : DistanceMetric, sampling_method? : SamplingMethod, model_regressor? : @base.ModelRegressor?) -> @moonlime.MultiExplanation raise @moonlime.LimeError
+pub fn LimeTabularExplainer::explain_sparse_batch_regression(Self, SparseRow, (SparseData) -> Array[Double] raise @moonlime.LimeError, num_features? : Int32, num_samples? : Int32, distance_metric? : DistanceMetric, sampling_method? : SamplingMethod, model_regressor? : @base.ModelRegressor?) -> @moonlime.MultiExplanation raise @moonlime.LimeError
+pub fn LimeTabularExplainer::new(Array[Array[Double]], mode? : @moonlime.Mode, training_labels? : Array[Int32], feature_names? : Array[String], categorical_features? : Array[Int32], categorical_names? : Map[Int32, Array[String]], kernel_width? : Double?, kernel? : @base.Kernel?, class_names? : Array[String], feature_selection? : @moonlime.FeatureSelection, discretize_continuous? : Bool, discretizer? : @discretize.DiscretizerKind, sample_around_instance? : Bool, training_data_stats? : @discretize.TrainingStats?, seed? : UInt64) -> Self raise @moonlime.LimeError
+pub fn LimeTabularExplainer::new_sparse(SparseData, upstream_sparse_scale? : Bool, mode? : @moonlime.Mode, feature_names? : Array[String], categorical_features? : Array[Int32], categorical_names? : Map[Int32, Array[String]], kernel_width? : Double?, kernel? : @base.Kernel?, class_names? : Array[String], feature_selection? : @moonlime.FeatureSelection, sample_around_instance? : Bool, training_data_stats? : @discretize.TrainingStats?, seed? : UInt64) -> Self raise @moonlime.LimeError
+
+pub struct RecurrentTabularExplainer {
+  inner : LimeTabularExplainer
+  n_timesteps : Int32
+  n_features : Int32
+}
+pub fn RecurrentTabularExplainer::explain_instance(Self, Array[Array[Double]], (Array[Array[Array[Double]]]) -> Array[Array[Double]] raise @moonlime.LimeError, labels? : Array[Int32], top_labels? : Int32, num_features? : Int32, num_samples? : Int32, distance_metric? : DistanceMetric, sampling_method? : SamplingMethod, model_regressor? : @base.ModelRegressor?) -> @moonlime.MultiExplanation raise @moonlime.LimeError
+pub fn RecurrentTabularExplainer::explain_regression(Self, Array[Array[Double]], (Array[Array[Array[Double]]]) -> Array[Double] raise @moonlime.LimeError, num_features? : Int32, num_samples? : Int32, distance_metric? : DistanceMetric, sampling_method? : SamplingMethod, model_regressor? : @base.ModelRegressor?) -> @moonlime.MultiExplanation raise @moonlime.LimeError
+pub fn RecurrentTabularExplainer::new(Array[Array[Array[Double]]], mode? : @moonlime.Mode, training_labels? : Array[Int32], feature_names? : Array[String], categorical_features? : Array[Int32], categorical_names? : Map[Int32, Array[String]], kernel_width? : Double?, kernel? : @base.Kernel?, class_names? : Array[String], feature_selection? : @moonlime.FeatureSelection, discretize_continuous? : Bool, discretizer? : @discretize.DiscretizerKind, sample_around_instance? : Bool, seed? : UInt64) -> Self raise @moonlime.LimeError
+
+pub(all) enum SamplingMethod {
+  Gaussian
+  Lhs
+}
+
+pub(all) struct SparseData {
+  rows : Array[SparseRow]
+  width : Int32
+}
+
+pub(all) struct SparseRow {
+  indices : Array[Int32]
+  values : Array[Double]
+}
+
+// Type aliases
+
+// Traits
