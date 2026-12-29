@@ -1,0 +1,81 @@
+// Generated file, DON'T EDIT IT
+package "ksks99/moonlime/image"
+
+import {
+  "ksks99/moonlime",
+  "ksks99/moonlime/base",
+}
+
+// Values
+pub fn felzenszwalb_segmentation(Image, scale? : Double, sigma? : Double, min_size? : Int32) -> Segments raise @moonlime.LimeError
+
+pub fn quickshift_segmentation(Image, kernel_size? : Int32, max_dist? : Double, ratio? : Double, sigma? : Double, convert_to_lab? : Bool, seed? : UInt64) -> Segments raise @moonlime.LimeError
+
+pub fn slic_segmentation(Image, n_segments? : Int32, compactness? : Double, max_iter? : Int32, sigma? : Double, enforce_connectivity? : Bool) -> Segments raise @moonlime.LimeError
+
+// Errors
+
+// Types and methods
+pub(all) struct Image {
+  width : Int32
+  height : Int32
+  channels : Int32
+  data : Array[Double]
+}
+pub fn Image::copy(Self) -> Self
+pub fn Image::new(Int32, Int32, Int32, Array[Double]) -> Self raise @moonlime.LimeError
+pub fn Image::to_rgb(Self) -> Self
+
+pub(all) enum ImageDistanceMetric {
+  Cosine
+  Euclidean
+  Manhattan
+}
+
+pub(all) struct ImageExplanation {
+  image : Image
+  segments : Segments
+  explanation : @moonlime.MultiExplanation
+}
+pub fn ImageExplanation::as_list(Self, label? : Int32) -> Array[(String, Double)] raise @moonlime.LimeError
+pub fn ImageExplanation::as_svg(Self, label? : Int32, cell_size? : Int32, positive_only? : Bool, negative_only? : Bool, hide_rest? : Bool, num_features? : Int32, min_weight? : Double) -> String raise @moonlime.LimeError
+pub fn ImageExplanation::available_labels(Self) -> Array[Int32]
+pub fn ImageExplanation::get_image_and_mask(Self, Int32, positive_only? : Bool, negative_only? : Bool, hide_rest? : Bool, num_features? : Int32, min_weight? : Double) -> (Image, Mask) raise @moonlime.LimeError
+pub fn ImageExplanation::to_json(Self) -> String
+
+pub struct LimeImageExplainer {
+  kernel_width : Double
+  kernel : @base.Kernel
+  feature_selection : @moonlime.FeatureSelection
+  seed : UInt64
+}
+pub fn LimeImageExplainer::data_labels(Self, Image, Image, Segments, (Array[Image]) -> Array[Array[Double]] raise @moonlime.LimeError, num_samples? : Int32, batch_size? : Int32, on_progress? : ((Int32, Int32) -> Unit)?) -> (Array[Array[Double]], Array[Array[Double]]) raise @moonlime.LimeError
+pub fn LimeImageExplainer::explain_instance(Self, Image, (Array[Image]) -> Array[Array[Double]] raise @moonlime.LimeError, labels? : Array[Int32], hide_color? : Array[Double]?, top_labels? : Int32, num_features? : Int32, num_samples? : Int32, batch_size? : Int32, on_progress? : ((Int32, Int32) -> Unit)?, random_seed? : UInt64?, segmentation_fn? : ((Image) -> Segments raise @moonlime.LimeError)?, distance_metric? : ImageDistanceMetric, model_regressor? : @base.ModelRegressor?) -> ImageExplanation raise @moonlime.LimeError
+pub fn LimeImageExplainer::new(kernel_width? : Double, kernel? : @base.Kernel?, feature_selection? : @moonlime.FeatureSelection, seed? : UInt64) -> Self raise @moonlime.LimeError
+
+pub(all) struct Mask {
+  width : Int32
+  height : Int32
+  data : Array[Int32]
+}
+
+pub(all) enum SegmentationAlgorithm {
+  Quickshift(kernel_size~ : Int32, max_dist~ : Double, ratio~ : Double, seed~ : UInt64)
+  Slic(n_segments~ : Int32, compactness~ : Double, max_iter~ : Int32, sigma~ : Double)
+  Felzenszwalb(scale~ : Double, sigma~ : Double, min_size~ : Int32)
+}
+pub fn SegmentationAlgorithm::apply(Self, Image) -> Segments raise @moonlime.LimeError
+
+pub(all) struct Segments {
+  width : Int32
+  height : Int32
+  labels : Array[Int32]
+  count : Int32
+}
+pub fn Segments::grid(Int32, Int32, Int32, Int32) -> Self raise @moonlime.LimeError
+pub fn Segments::new(Int32, Int32, Array[Int32]) -> Self raise @moonlime.LimeError
+pub fn Segments::segment_count(Self) -> Int32
+
+// Type aliases
+
+// Traits
