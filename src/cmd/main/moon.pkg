@@ -1,0 +1,7 @@
+import {
+  "ksks99/moonlime" @lime,
+  "ksks99/moonlime/tabular",
+  "ksks99/moonlime/text",
+}
+
+pkgtype(kind: "executable")

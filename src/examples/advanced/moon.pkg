@@ -1,0 +1,9 @@
+import {
+  "ksks99/moonlime" @lime,
+  "ksks99/moonlime/base",
+  "ksks99/moonlime/surrogate",
+  "ksks99/moonlime/tabular" @tab,
+  "ksks99/moonlime/submodular" @submod,
+}
+
+pkgtype(kind: "executable")

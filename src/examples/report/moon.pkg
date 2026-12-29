@@ -1,0 +1,13 @@
+import {
+  "ksks99/moonlime" @lime,
+  "ksks99/moonlime/tabular",
+  "ksks99/moonlime/image",
+  "ksks99/moonlime/text",
+  "moonbitlang/core/math",
+}
+
+import {
+  "ksks99/moonlime/discretize",
+} for "wbtest"
+
+pkgtype(kind: "executable")
