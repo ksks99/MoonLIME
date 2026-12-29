@@ -1,0 +1,59 @@
+// Generated file, DON'T EDIT IT
+package "ksks99/moonlime/discretize"
+
+import {
+  "ksks99/moonlime",
+  "ksks99/moonlime/random",
+}
+
+// Values
+pub fn validate_training_stats(TrainingStats, Int32) -> Unit raise @moonlime.LimeError
+
+// Errors
+
+// Types and methods
+pub struct Discretizer {
+  width : Int32
+  continuous : Array[Bool]
+  boundaries : Array[Array[Double]]
+  names : Array[Array[String]]
+  means : Array[Array[Double]]
+  stds : Array[Array[Double]]
+  mins : Array[Array[Double]]
+  maxs : Array[Array[Double]]
+  rng : @random.Rng
+}
+pub fn Discretizer::bin_boundaries(Self) -> Array[Array[Double]]
+pub fn Discretizer::bin_names(Self) -> Array[Array[String]]
+pub fn Discretizer::discretize(Self, Array[Array[Double]]) -> Array[Array[Double]] raise @moonlime.LimeError
+pub fn Discretizer::discretize_row(Self, Array[Double]) -> Array[Double] raise @moonlime.LimeError
+pub fn Discretizer::feature_name_for_value(Self, Int32, Double) -> String?
+pub fn Discretizer::is_continuous(Self, Int32) -> Bool
+pub fn Discretizer::new(Array[Array[Double]], kind? : DiscretizerKind, categorical_features? : Array[Int32], feature_names? : Array[String], labels? : Array[Int32], stats? : TrainingStats?, seed? : UInt64) -> Self raise @moonlime.LimeError
+pub fn Discretizer::stats(Self) -> TrainingStats
+pub fn Discretizer::undiscretize(Self, Array[Array[Double]]) -> Array[Array[Double]] raise @moonlime.LimeError
+pub fn Discretizer::undiscretize_row(Self, Array[Double]) -> Array[Double] raise @moonlime.LimeError
+pub fn Discretizer::undiscretize_row_with_rng(Self, Array[Double], @random.Rng) -> Array[Double] raise @moonlime.LimeError
+pub fn Discretizer::undiscretize_with_rng(Self, Array[Array[Double]], @random.Rng) -> Array[Array[Double]] raise @moonlime.LimeError
+
+pub(all) enum DiscretizerKind {
+  Quartile
+  Decile
+  Entropy
+  Stats
+}
+
+pub(all) struct TrainingStats {
+  means : Array[Array[Double]]
+  stds : Array[Array[Double]]
+  mins : Array[Array[Double]]
+  maxs : Array[Array[Double]]
+  feature_values : Array[Array[Double]]
+  feature_frequencies : Array[Array[Double]]
+  bins : Array[Array[Double]]
+}
+pub fn TrainingStats::empty(Int32) -> Self
+
+// Type aliases
+
+// Traits

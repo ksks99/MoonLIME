@@ -1,0 +1,26 @@
+// Generated file, DON'T EDIT IT
+package "ksks99/moonlime/random"
+
+// Values
+pub fn normal_cdf(Double) -> Double
+
+pub fn normal_ppf(Double) -> Double
+
+// Errors
+
+// Types and methods
+pub struct Rng {
+  mut state : UInt64
+}
+pub fn Rng::lhs_standard_normal(Self, Int32, Int32) -> Array[Array[Double]]
+pub fn Rng::new(UInt64) -> Self
+pub fn Rng::next_double(Self) -> Double
+pub fn Rng::next_normal(Self) -> Double
+pub fn Rng::next_u64(Self) -> UInt64
+pub fn Rng::shuffle_indices(Self, Int32) -> Array[Int32]
+pub fn Rng::truncated_normal(Self, Double, Double, Double, Double) -> Double
+pub fn Rng::weighted_choice(Self, Array[Double], Array[Double]) -> Double
+
+// Type aliases
+
+// Traits
