@@ -1,0 +1,11 @@
+import {
+  "ksks99/moonlime" @lime,
+  "ksks99/moonlime/surrogate",
+  "ksks99/moonlime/base",
+  "ksks99/moonlime/tabular" @tab,
+  "ksks99/moonlime/text" @txt,
+  "ksks99/moonlime/image" @img,
+  "moonbitlang/core/bench",
+}
+
+pkgtype(kind: "executable")

@@ -1,0 +1,6 @@
+import {
+  "ksks99/moonlime/tabular",
+  "moonbitlang/core/math",
+}
+
+pkgtype(kind: "executable")
