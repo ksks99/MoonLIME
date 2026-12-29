@@ -1,0 +1,9 @@
+import {
+  "moonbit-community/ucd",
+  "moonbitlang/regexp",
+  "ksks99/moonlime" @lime,
+  "ksks99/moonlime/base",
+  "ksks99/moonlime/random",
+  "ksks99/moonlime/surrogate",
+  "moonbitlang/core/math",
+}

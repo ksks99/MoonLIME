@@ -1,0 +1,93 @@
+// Generated file, DON'T EDIT IT
+package "ksks99/moonlime/text"
+
+import {
+  "ksks99/moonlime",
+  "ksks99/moonlime/base",
+}
+
+// Values
+pub fn explain(Array[String], (Array[String]) -> Array[Double] raise @moonlime.LimeError, separator? : String, config? : @moonlime.Config) -> @moonlime.Explanation raise @moonlime.LimeError
+
+// Errors
+
+// Types and methods
+pub struct IndexedCharacters {
+  indexed : IndexedString
+}
+pub fn IndexedCharacters::inverse_removing(Self, Array[Int32]) -> String raise @moonlime.LimeError
+pub fn IndexedCharacters::new(String, bow? : Bool, mask_string? : String?) -> Self raise @moonlime.LimeError
+pub fn IndexedCharacters::num_words(Self) -> Int32
+pub fn IndexedCharacters::positions_label(Self, Int32) -> String raise @moonlime.LimeError
+pub fn IndexedCharacters::raw_string(Self) -> String
+pub fn IndexedCharacters::string_position(Self, Int32) -> Array[Int32] raise @moonlime.LimeError
+pub fn IndexedCharacters::string_positions(Self, Int32) -> Array[Int32] raise @moonlime.LimeError
+pub fn IndexedCharacters::word(Self, Int32) -> String raise @moonlime.LimeError
+pub fn IndexedCharacters::word_spans(Self, Int32) -> Array[(String, Int32, Int32)] raise @moonlime.LimeError
+
+pub struct IndexedString {
+  raw : String
+  segments : Array[String]
+  is_word : Array[Bool]
+  segment_starts : Array[Int32]
+  vocabulary : Array[String]
+  occurrences : Array[Array[Int32]]
+  bow : Bool
+  mask_string : String
+}
+pub fn IndexedString::inverse_removing(Self, Array[Int32]) -> String raise @moonlime.LimeError
+pub fn IndexedString::new(String, bow? : Bool, mask_string? : String, split_expression? : String?, tokenizer? : ((String) -> Array[String])?) -> Self raise @moonlime.LimeError
+pub fn IndexedString::num_words(Self) -> Int32
+pub fn IndexedString::positions_label(Self, Int32) -> String raise @moonlime.LimeError
+pub fn IndexedString::raw_string(Self) -> String
+pub fn IndexedString::string_position(Self, Int32) -> Array[Int32] raise @moonlime.LimeError
+pub fn IndexedString::string_positions(Self, Int32) -> Array[Int32] raise @moonlime.LimeError
+pub fn IndexedString::word(Self, Int32) -> String raise @moonlime.LimeError
+pub fn IndexedString::word_spans(Self, Int32) -> Array[(String, Int32, Int32)] raise @moonlime.LimeError
+
+pub struct LimeTextExplainer {
+  kernel_width : Double
+  kernel : @base.Kernel
+  class_names : Array[String]
+  feature_selection : @moonlime.FeatureSelection
+  bow : Bool
+  mask_string : String
+  char_level : Bool
+  split_expression : String?
+  tokenizer : ((String) -> Array[String])?
+  seed : UInt64
+}
+pub fn LimeTextExplainer::explain_instance(Self, String, (Array[String]) -> Array[Array[Double]] raise @moonlime.LimeError, labels? : Array[Int32], top_labels? : Int32, num_features? : Int32, num_samples? : Int32, distance_metric? : TextDistanceMetric, model_regressor? : @base.ModelRegressor?) -> TextExplanation raise @moonlime.LimeError
+pub fn LimeTextExplainer::new(kernel_width? : Double, kernel? : @base.Kernel?, class_names? : Array[String], feature_selection? : @moonlime.FeatureSelection, bow? : Bool, mask_string? : String?, char_level? : Bool, split_expression? : String?, tokenizer? : ((String) -> Array[String])?, seed? : UInt64) -> Self raise @moonlime.LimeError
+
+pub(all) enum TextDistanceMetric {
+  Cosine
+  Euclidean
+  Manhattan
+}
+
+pub(all) struct TextExplanation {
+  explanation : @moonlime.MultiExplanation
+  indexed : IndexedString
+}
+pub fn TextExplanation::as_list(Self, label? : Int32, positions? : Bool, code_points? : Bool) -> Array[(String, Double)] raise @moonlime.LimeError
+pub fn TextExplanation::as_svg(Self, label? : Int32, width? : Int32) -> String raise @moonlime.LimeError
+pub fn TextExplanation::available_labels(Self) -> Array[Int32]
+pub fn TextExplanation::document_text(Self) -> String
+pub fn TextExplanation::highlight_fragment(Self, label? : Int32) -> String raise @moonlime.LimeError
+pub fn TextExplanation::highlight_html(Self, label? : Int32) -> String raise @moonlime.LimeError
+pub fn TextExplanation::highlight_spans(Self, label? : Int32) -> Array[TextHighlight] raise @moonlime.LimeError
+pub fn TextExplanation::save_to_file(Self, String, (String, String) -> Unit raise, label? : Int32) -> Unit raise
+pub fn TextExplanation::to_json(Self) -> String
+
+pub(all) struct TextHighlight {
+  feature_id : Int32
+  text : String
+  start : Int32
+  end : Int32
+  weight : Double
+}
+
+// Type aliases
+
+// Traits
