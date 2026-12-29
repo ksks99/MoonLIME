@@ -1,0 +1,94 @@
+// Generated file, DON'T EDIT IT
+package "ksks99/moonlime"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn defaults() -> Config
+
+pub fn[T] predict_batch(Array[T], (Array[T]) -> Array[Double] raise LimeError) -> Array[Double] raise LimeError
+
+// Errors
+#derive(@debug.Debug)
+pub(all) suberror LimeError {
+  InvalidInput(String)
+  PredictionFailed(String)
+  NotImplemented(String)
+}
+
+// Types and methods
+pub(all) struct Config {
+  samples : Int32
+  max_features : Int32
+  seed : UInt64
+}
+pub fn Config::validate(Self) -> Unit raise LimeError
+
+pub(all) struct Explanation {
+  features : Array[FeatureWeight]
+  intercept : Double
+  model_score : Double
+  local_score : Double
+  weighted_r2 : Double
+}
+pub fn Explanation::as_html(Self) -> String raise LimeError
+pub fn Explanation::as_list(Self) -> Array[(String, Double)]
+pub fn Explanation::as_svg(Self, width? : Int32) -> String
+pub fn Explanation::save_to_file(Self, String, (String, String) -> Unit raise) -> Unit raise
+pub fn Explanation::to_json(Self) -> String
+pub fn Explanation::to_multi(Self, label? : Int32, class_names? : Array[String]) -> MultiExplanation
+
+pub(all) enum FeatureSelection {
+  Auto
+  ForwardSelection
+  HighestWeights
+  LassoPath
+  AllFeatures
+}
+pub fn FeatureSelection::resolve(Self, Int32) -> Self
+
+pub(all) struct FeatureWeight {
+  index : Int32
+  label : String
+  weight : Double
+}
+
+pub(all) struct LabelExplanation {
+  label : Int32
+  features : Array[FeatureWeight]
+  intercept : Double
+  local_score : Double
+  model_score : Double
+  weighted_r2 : Double
+}
+pub fn LabelExplanation::as_list(Self) -> Array[(String, Double)]
+pub fn LabelExplanation::as_svg(Self, width? : Int32, title? : String) -> String
+pub fn LabelExplanation::map_features(Self, (Int32, String) -> (Int32, String)) -> Self
+pub fn LabelExplanation::to_json(Self) -> String
+
+pub(all) enum Mode {
+  Classification
+  Regression
+}
+
+pub(all) struct MultiExplanation {
+  mode : Mode
+  class_names : Array[String]
+  predictions : Array[Double]
+  explanations : Array[LabelExplanation]
+}
+pub fn MultiExplanation::as_html(Self, labels? : Array[Int32], predict_proba? : Bool, show_predicted_value? : Bool) -> String raise LimeError
+pub fn MultiExplanation::as_list(Self, label? : Int32) -> Array[(String, Double)] raise LimeError
+pub fn MultiExplanation::as_map(Self) -> Map[Int32, Array[(Int32, Double)]]
+pub fn MultiExplanation::as_svg(Self, label? : Int32, width? : Int32) -> String raise LimeError
+pub fn MultiExplanation::available_labels(Self) -> Array[Int32]
+pub fn MultiExplanation::explanation_for(Self, Int32) -> LabelExplanation?
+pub fn MultiExplanation::map_features(Self, (Int32, String) -> (Int32, String)) -> Self
+pub fn MultiExplanation::save_to_file(Self, String, (String, String) -> Unit raise, labels? : Array[Int32], predict_proba? : Bool, show_predicted_value? : Bool) -> Unit raise
+pub fn MultiExplanation::to_json(Self) -> String
+
+// Type aliases
+
+// Traits
