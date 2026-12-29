@@ -1,0 +1,30 @@
+// Generated file, DON'T EDIT IT
+package "ksks99/moonlime/submodular"
+
+import {
+  "ksks99/moonlime",
+}
+
+// Values
+pub fn[T] pick_dataset(Array[T], (T) -> @moonlime.MultiExplanation raise @moonlime.LimeError, Int32, sample_size? : Int32, seed? : UInt64) -> DatasetPick raise @moonlime.LimeError
+
+pub fn submodular_pick(Array[@moonlime.MultiExplanation], Int32) -> SubmodularPickResult raise @moonlime.LimeError
+
+// Errors
+
+// Types and methods
+pub(all) struct DatasetPick {
+  candidate_indices : Array[Int32]
+  selected_rows : Array[Int32]
+  selection : SubmodularPickResult
+}
+
+pub(all) struct SubmodularPickResult {
+  explanations : Array[@moonlime.MultiExplanation]
+  sp_explanations : Array[@moonlime.MultiExplanation]
+  selected_indices : Array[Int32]
+}
+
+// Type aliases
+
+// Traits
