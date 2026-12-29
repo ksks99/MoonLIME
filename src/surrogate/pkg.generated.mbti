@@ -1,0 +1,22 @@
+// Generated file, DON'T EDIT IT
+package "ksks99/moonlime/surrogate"
+
+import {
+  "ksks99/moonlime",
+}
+
+// Values
+pub fn fit(Array[Array[Double]], Array[Double], Array[Double], alpha? : Double) -> Fit raise @moonlime.LimeError
+
+// Errors
+
+// Types and methods
+pub(all) struct Fit {
+  coefficients : Array[Double]
+  intercept : Double
+  weighted_r2 : Double
+}
+
+// Type aliases
+
+// Traits
