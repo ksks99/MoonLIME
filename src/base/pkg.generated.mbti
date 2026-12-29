@@ -1,0 +1,52 @@
+// Generated file, DON'T EDIT IT
+package "ksks99/moonlime/base"
+
+import {
+  "ksks99/moonlime",
+  "ksks99/moonlime/surrogate",
+}
+
+// Values
+pub fn explain_instance_with_data(Array[Array[Double]], Array[Array[Double]], Array[Double], Int32, Int32, feature_names? : Array[String], kernel? : Kernel, feature_selection? : @moonlime.FeatureSelection, alpha? : Double, model_regressor? : ModelRegressor?) -> @moonlime.LabelExplanation raise @moonlime.LimeError
+
+pub fn explain_labels(Array[Array[Double]], Array[Array[Double]], Array[Double], Array[Int32], Int32, mode? : @moonlime.Mode, class_names? : Array[String], feature_names? : Array[String], kernel? : Kernel, feature_selection? : @moonlime.FeatureSelection, alpha? : Double, model_regressor? : ModelRegressor?) -> @moonlime.MultiExplanation raise @moonlime.LimeError
+
+pub fn explain_regression(Array[Array[Double]], Array[Array[Double]], Array[Double], Int32, feature_names? : Array[String], kernel? : Kernel, feature_selection? : @moonlime.FeatureSelection, alpha? : Double, model_regressor? : ModelRegressor?) -> @moonlime.MultiExplanation raise @moonlime.LimeError
+
+pub fn feature_selection(Array[Array[Double]], Array[Double], Array[Double], Int32, strategy? : @moonlime.FeatureSelection) -> Array[Int32] raise @moonlime.LimeError
+
+pub fn lars_path(Array[Array[Double]], Array[Double], path_method? : LarsMethod, max_iter? : Int32, fit_intercept? : Bool, normalize? : Bool, eps? : Double) -> LarsPath raise @moonlime.LimeError
+
+// Errors
+
+// Types and methods
+pub(all) enum Kernel {
+  Gaussian(Double)
+  Exponential(Double)
+  SqrtGaussian(Double)
+  Custom((Double) -> Double)
+}
+pub fn Kernel::weight(Self, Double) -> Double raise @moonlime.LimeError
+
+pub(all) enum LarsMethod {
+  Lar
+  Lasso
+}
+
+pub(all) struct LarsPath {
+  alphas : Array[Double]
+  coefficients : Array[Array[Double]]
+  intercepts : Array[Double]
+  intercept : Double
+  n_iter : Int32
+}
+
+pub(all) struct ModelRegressor {
+  fitter : (Array[Array[Double]], Array[Double], Array[Double]) -> @surrogate.Fit raise @moonlime.LimeError
+}
+pub fn ModelRegressor::fit(Self, Array[Array[Double]], Array[Double], Array[Double]) -> @surrogate.Fit raise @moonlime.LimeError
+pub fn ModelRegressor::new((Array[Array[Double]], Array[Double], Array[Double]) -> @surrogate.Fit raise @moonlime.LimeError) -> Self
+
+// Type aliases
+
+// Traits
